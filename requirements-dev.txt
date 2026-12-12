@@ -1,6 +1,6 @@
-fastjet==3.5.1.4
+-r requirements-golden.txt
+
 numpy==2.5.3
-pythia8mc==8.317.2
 
 pytest==9.1.1
 pytest-cov==7.1.0

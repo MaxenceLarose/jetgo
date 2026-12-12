@@ -30,6 +30,12 @@ jobs:
       - name: Install the package with Pythia8 and the test tools
         run: pip install -e ".[pythia,dev]"
 
+      # The golden run asserts exact reproduction of a Monte Carlo sample, so it only holds under the
+      # generator and clustering versions it was produced with. pyproject.toml must stay permissive for
+      # users, so the pins live in their own file and are applied here, after the package install.
+      - name: Pin the generator stack the golden run was produced with
+        run: pip install -r requirements-golden.txt
+
       - name: Run the full suite
         run: pytest -v --cov=jetgo --cov-report=term-missing
 

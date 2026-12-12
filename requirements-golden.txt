@@ -1,0 +1,11 @@
+# The generator and clustering stack that tests/data/golden_run.json was produced with.
+#
+# That file records one exact Monte Carlo sample, so a new PYTHIA or FastJet moves its numbers at the
+# same seed and the comparison in tests/test_pythia_integration.py stops holding -- through no fault of
+# anything in jetgo. The pins live here rather than in pyproject.toml, whose constraints must stay
+# permissive for anyone installing the package, and the CI jobs that run without Pythia8 deliberately
+# install the latest of everything, so drift in the rest of the stack is still caught there.
+#
+# Regenerate the golden file and bump these together: python tests/data/generate_golden_run.py
+pythia8mc==8.317.2
+fastjet==3.5.1.4
