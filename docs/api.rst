@@ -31,6 +31,9 @@ Observables
 .. automodule:: jetgo.observables.double_differential_jet_cross_section
    :members:
 
+.. automodule:: jetgo.observables.groomed_radius
+   :members:
+
 .. automodule:: jetgo.observables.identifier
    :members:
 

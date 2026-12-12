@@ -137,7 +137,7 @@ If you use `jetgo` in your work, please cite the paper it was written for and th
   title         = {{jetgo: Jet Event Toolkit for Generator-level Observables}},
   year          = {2026},
   howpublished  = {\url{https://github.com/MaxenceLarose/jetgo}},
-  note          = {Version 0.1.4},
+  note          = {Version 0.1.5},
   url           = {https://github.com/MaxenceLarose/jetgo}
 }
 ```
