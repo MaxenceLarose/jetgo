@@ -1,8 +1,8 @@
 # Pinned development environment. Every version here must install on the whole range pyproject.toml
 # claims to support, Python 3.11 upwards, so the ceiling is whatever 3.11 can still take: numpy ships
-# no cp311 wheel past 2.4.x, and Sphinx requires 3.12 from 9.1 onwards. Nothing in CI installs this
-# file, so a stale pin here fails nobody's build but a contributor's -- check a bump against 3.11
-# before making it.
+# no cp311 wheel past 2.4.x, and Sphinx requires 3.12 from 9.1 onwards. No CI job installs this file --
+# the suite deliberately runs against the current release of everything -- but one resolves it against
+# every supported Python, so a bump that drops the floor fails there and not in a contributor's terminal.
 #
 # The generator stack is pinned separately, by the file included below, because the golden run depends
 # on it rather than on the development environment.

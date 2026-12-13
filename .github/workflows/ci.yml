@@ -95,6 +95,62 @@ jobs:
       - name: Run the tests that do not need a generator
         run: pytest -v -m "not pythia"
 
+  resolve-dev-requirements:
+    # No job installs requirements-dev.txt: the suite deliberately runs against the current release of
+    # everything, which is what catches drift in the library. That leaves the pinned file itself checked
+    # by nobody, so a pin that stops shipping a wheel for an older Python breaks a contributor's setup
+    # and nothing else, silently, until someone hits it. Resolving the file -- no install, no tests --
+    # against every Python the package claims to support costs seconds and catches it at the commit.
+    name: Resolve the pinned dev environment
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # The versions come from pyproject.toml's classifiers rather than a list kept here, so claiming
+      # support for a new Python also starts checking the pins against it.
+      - name: Resolve against every supported Python
+        run: |
+          versions=$(python - <<'PY'
+          import tomllib
+
+          with open("pyproject.toml", "rb") as handle:
+              classifiers = tomllib.load(handle)["project"]["classifiers"]
+
+          prefix = "Programming Language :: Python :: "
+          print(" ".join(
+              classifier[len(prefix):]
+              for classifier in classifiers
+              if classifier.startswith(prefix) and "." in classifier[len(prefix):]
+          ))
+          PY
+          )
+
+          if [ -z "$versions" ]; then
+              echo "::error::found no Python versions in pyproject.toml's classifiers"
+              exit 1
+          fi
+
+          echo "pyproject.toml claims support for: $versions"
+          status=0
+
+          for version in $versions; do
+              if pip install --dry-run --quiet --only-binary=:all: \
+                     --python-version "$version" --target "$(mktemp -d)" \
+                     -r requirements-dev.txt; then
+                  echo "requirements-dev.txt resolves on Python $version"
+              else
+                  echo "::error::requirements-dev.txt does not resolve on Python $version"
+                  status=1
+              fi
+          done
+
+          exit $status
+
   build:
     name: Build and check the distribution
     runs-on: ubuntu-latest
